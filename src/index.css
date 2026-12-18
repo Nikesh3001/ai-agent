@@ -1,0 +1,115 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary: #D2BBFF;
+  --color-on-primary: #3F008E;
+  --color-primary-container: #7C3AED;
+  --color-on-primary-container: #EDE0FF;
+  --color-secondary: #ADC6FF;
+  --color-on-secondary: #002E6A;
+  --color-secondary-container: #0566D9;
+  --color-on-secondary-container: #E6ECFF;
+  --color-tertiary: #FFB784;
+  --color-on-tertiary: #4F2500;
+  --color-tertiary-container: #A15100;
+  --color-on-tertiary-container: #FFE0CD;
+  --color-error: #FFB4AB;
+  --color-on-error: #690005;
+  --color-error-container: #93000A;
+  --color-on-error-container: #FFDAD6;
+  --color-background: #131316;
+  --color-on-background: #E4E1E6;
+  --color-surface: #131316;
+  --color-surface-dim: #131316;
+  --color-surface-bright: #39393C;
+  --color-surface-container-lowest: #0E0E11;
+  --color-surface-container-low: #1B1B1E;
+  --color-surface-container: #1F1F22;
+  --color-surface-container-high: #2A2A2D;
+  --color-surface-container-highest: #353438;
+  --color-on-surface: #E4E1E6;
+  --color-surface-variant: #4A4455;
+  --color-on-surface-variant: #CCC3D8;
+  --color-outline: #958DA1;
+  --color-outline-variant: #4A4455;
+  --color-inverse-surface: #E4E1E6;
+  --color-inverse-on-surface: #303033;
+  --color-inverse-primary: #732EE4;
+  --color-success: #4EDEA3;
+  --color-on-success: #003824;
+  --color-success-container: #005236;
+  --color-on-success-container: #6FFBBE;
+  --color-warning: #FFB95F;
+  --color-on-warning: #472A00;
+  --color-warning-container: #653E00;
+  --color-on-warning-container: #FFDDB8;
+
+  --font-display: "Red Hat Display", sans-serif;
+  --font-headline: "Red Hat Display", sans-serif;
+  --font-title: "Commissioner", sans-serif;
+  --font-body: "Commissioner", sans-serif;
+  --font-label: "Commissioner", sans-serif;
+  --font-mono: "Spline Sans Mono", monospace;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 48px;
+  --spacing-page-margin: 24px;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #131316;
+    color: #E4E1E6;
+    font-family: "Commissioner", sans-serif;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #353438 transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: #353438;
+    border-radius: 9999px;
+  }
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.material-symbols-outlined.filled {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

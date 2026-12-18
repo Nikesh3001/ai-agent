@@ -1,0 +1,6 @@
+{
+  "name": "NEXUS AI",
+  "description": "An intelligent multi-modal AI workspace for reasoning, research, code synthesis, and document analysis.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,684 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS AI — Main Chat</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="40caf257d21cdcbf===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#D2BBFF',
+        'on-primary': '#3F008E',
+        'primary-container': '#7C3AED',
+        'on-primary-container': '#EDE0FF',
+        'secondary': '#ADC6FF',
+        'on-secondary': '#002E6A',
+        'secondary-container': '#0566D9',
+        'on-secondary-container': '#E6ECFF',
+        'tertiary': '#FFB784',
+        'on-tertiary': '#4F2500',
+        'tertiary-container': '#A15100',
+        'on-tertiary-container': '#FFE0CD',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#131316',
+        'on-background': '#E4E1E6',
+        'surface': '#131316',
+        'surface-dim': '#131316',
+        'surface-bright': '#39393C',
+        'surface-container-lowest': '#0E0E11',
+        'surface-container-low': '#1B1B1E',
+        'surface-container': '#1F1F22',
+        'surface-container-high': '#2A2A2D',
+        'surface-container-highest': '#353438',
+        'on-surface': '#E4E1E6',
+        'surface-variant': '#4A4455',
+        'on-surface-variant': '#CCC3D8',
+        'outline': '#958DA1',
+        'outline-variant': '#4A4455',
+        'inverse-surface': '#E4E1E6',
+        'inverse-on-surface': '#303033',
+        'inverse-primary': '#732EE4',
+        'shadow': '#000000',
+        'scrim': '#000000',
+        'success': '#4EDEA3',
+        'on-success': '#003824',
+        'success-container': '#005236',
+        'on-success-container': '#6FFBBE',
+        'warning': '#FFB95F',
+        'on-warning': '#472A00',
+        'warning-container': '#653E00',
+        'on-warning-container': '#FFDDB8',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-screen flex bg-surface">
+
+    <!-- LEFT SIDEBAR -->
+    <aside id="sidebar" class="w-64 shrink-0 min-h-screen bg-surface-container-lowest border-r border-outline-variant flex flex-col justify-between transition-transform duration-surface-enter ease-surface-enter">
+      <div class="flex flex-col gap-gutter-md p-gutter-md">
+
+        <!-- Brand & Collapse -->
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-8 h-8 rounded-md bg-primary-container flex items-center justify-center shrink-0">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3L20 7.5V16.5L12 21L4 16.5V7.5L12 3Z" stroke="#EDE0FF" stroke-width="1.8" stroke-linejoin="round"></path>
+                <circle cx="12" cy="12" r="2.5" fill="#ADC6FF"></circle>
+              </svg>
+            </div>
+            <span class="font-headline text-title-lg text-on-surface tracking-tight" data-design-text-token="title-lg">NEXUS AI</span>
+          </div>
+
+          <button id="collapse-sidebar-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Collapse sidebar" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">left_panel_close</span>
+          </button>
+        </div>
+
+        <!-- New Chat CTA -->
+        <button id="new-chat-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-between px-gutter-md py-gutter-sm rounded-md bg-surface-container text-on-surface border border-outline-variant hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+          <span class="inline-flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">add</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">New Chat</span>
+          </span>
+          <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">⌘K</span>
+        </button>
+
+        <!-- Search Conversations -->
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="block">
+          <span class="sr-only">Search conversations</span>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined text-title-md text-on-surface-variant absolute left-gutter-sm pointer-events-none" aria-hidden="true">search</span>
+            <input id="chat-search-input" type="search" placeholder="Search conversations..." class="w-full pl-9 pr-gutter-sm py-gutter-xs rounded-md bg-surface-container-low border border-outline-variant text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-body text-body-md transition-colors duration-state-change">
+          </div>
+        </label>
+
+        <!-- Pinned Chats -->
+        <nav aria-label="Pinned conversations" class="flex flex-col gap-gutter-xs">
+          <div class="px-gutter-sm flex items-center justify-between">
+            <span class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Pinned</span>
+          </div>
+          <button type="button" data-chat-item class="chat-nav-item w-full flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-left bg-surface-container text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md text-primary shrink-0" aria-hidden="true">push_pin</span>
+            <span class="font-body text-body-md truncate" data-design-text-token="body-md">Distributed Cache Design</span>
+          </button>
+          <button type="button" data-chat-item class="chat-nav-item w-full flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-left text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md text-on-surface-variant shrink-0" aria-hidden="true">push_pin</span>
+            <span class="font-body text-body-md truncate" data-design-text-token="body-md">Q4 Architecture Review</span>
+          </button>
+        </nav>
+
+        <!-- Recent Conversations -->
+        <nav aria-label="Recent conversations" class="flex flex-col gap-gutter-xs">
+          <div class="px-gutter-sm">
+            <span class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Recent</span>
+          </div>
+          <button type="button" data-chat-item class="chat-nav-item w-full flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-left text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">chat_bubble_outline</span>
+            <span class="font-body text-body-md truncate" data-design-text-token="body-md">Asyncio Rate Limiter</span>
+          </button>
+          <button type="button" data-chat-item class="chat-nav-item w-full flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-left text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">chat_bubble_outline</span>
+            <span class="font-body text-body-md truncate" data-design-text-token="body-md">SQLite Vector Index</span>
+          </button>
+          <button type="button" data-chat-item class="chat-nav-item w-full flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-left text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">chat_bubble_outline</span>
+            <span class="font-body text-body-md truncate" data-design-text-token="body-md">Product Launch Brief</span>
+          </button>
+        </nav>
+
+        <!-- Workspace & Navigation -->
+        <nav aria-label="Workspace sections" class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-outline-variant">
+          <button type="button" class="w-full flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-left text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md text-secondary shrink-0" aria-hidden="true">folder_special</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Projects</span>
+          </button>
+          <button type="button" class="w-full flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-left text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md text-primary shrink-0" aria-hidden="true">workspaces</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">AI Workspace</span>
+          </button>
+          <button type="button" class="w-full flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-left text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">collections_bookmark</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Library</span>
+          </button>
+          <button type="button" class="w-full flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-left text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">settings</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Settings</span>
+          </button>
+        </nav>
+
+      </div>
+
+      <!-- User Profile Footer -->
+      <div class="p-gutter-md border-t border-outline-variant">
+        <button type="button" class="w-full flex items-center justify-between gap-gutter-sm p-gutter-xs rounded-md hover:bg-surface-container transition-colors duration-state-change">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+              <span class="font-label text-label-md" data-design-text-token="label-md">EL</span>
+            </div>
+            <div class="flex flex-col items-start">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Elena Lin</span>
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Nexus Pro</span>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">more_horiz</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT SHELL -->
+    <div class="flex-1 min-w-0 flex flex-col justify-between bg-surface">
+
+      <!-- TOP HEADER BAR -->
+      
+
+      <!-- MAIN CHAT CONVERSATION AREA -->
+      <main class="flex-1 px-gutter-lg py-gutter-xl">
+
+        <!-- WELCOME SCREEN (Hidden by default; shown when New Chat is clicked) -->
+        <section id="welcome-view" hidden class="max-w-3xl mx-auto py-section flex flex-col items-center text-center gap-gutter-xl">
+          <div class="flex flex-col items-center gap-gutter-sm">
+            <div class="w-12 h-12 rounded-xl bg-primary-container/30 border border-outline-variant flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-lg text-primary" aria-hidden="true">auto_awesome</span>
+            </div>
+            <h1 class="font-headline text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">Good morning, Elena</h1>
+            <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+              Ask a question, launch a multi-step agent task, or attach files to analyze.
+            </p>
+          </div>
+
+          <div class="w-full grid grid-cols-1 md:grid-cols-2 gap-gutter-md text-left">
+            <button type="button" data-starter-prompt="Design a consistent hashing ring for our distributed Redis cache." class="starter-card p-gutter-md rounded-lg bg-surface-container border border-outline-variant hover:bg-surface-container-high hover:border-outline transition-colors duration-state-change flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Distributed cache architecture</span>
+                <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">arrow_outward</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Design a consistent hashing ring with failover handling.</p>
+            </button>
+
+            <button type="button" data-starter-prompt="Synthesize recent benchmarks on local vector databases." class="starter-card p-gutter-md rounded-lg bg-surface-container border border-outline-variant hover:bg-surface-container-high hover:border-outline transition-colors duration-state-change flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Run Deep Research</span>
+                <span class="material-symbols-outlined text-title-lg text-secondary" aria-hidden="true">science</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Synthesize benchmarks on local vector databases with citations.</p>
+            </button>
+
+            <button type="button" data-starter-prompt="Write a token-bucket rate limiter in Python asyncio." class="starter-card p-gutter-md rounded-lg bg-surface-container border border-outline-variant hover:bg-surface-container-high hover:border-outline transition-colors duration-state-change flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Code &amp; refactor</span>
+                <span class="material-symbols-outlined text-title-lg text-secondary" aria-hidden="true">code</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Implement an async token-bucket rate limiter with tests.</p>
+            </button>
+
+            <button type="button" data-starter-prompt="Summarize key risks from the Q4 engineering review PDF." class="starter-card p-gutter-md rounded-lg bg-surface-container border border-outline-variant hover:bg-surface-container-high hover:border-outline transition-colors duration-state-change flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Analyze documents</span>
+                <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">description</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Extract action items and risks from uploaded PDFs.</p>
+            </button>
+          </div>
+        </section>
+
+        <!-- ACTIVE CONVERSATION STREAM -->
+        <section id="chat-thread" aria-label="Conversation" class="max-w-3xl mx-auto flex flex-col gap-gutter-xl">
+
+          <!-- User Message 1 (Aligned Right) -->
+          <div class="flex flex-col items-end gap-gutter-xs">
+            <div class="max-w-xl px-gutter-md py-gutter-sm rounded-lg bg-surface-container border border-outline-variant text-on-surface">
+              <p class="font-body text-body-lg text-pretty" data-design-text-token="body-lg">
+                We need to prevent hot-key bottlenecks in our distributed cache cluster. Should we use consistent hashing with virtual nodes, and what does a clean Python ring implementation look like?
+              </p>
+            </div>
+            <div class="flex items-center gap-gutter-sm px-gutter-xs">
+              <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">10:41 AM</span>
+              <button type="button" aria-label="Edit message" class="text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+              </button>
+              <button type="button" aria-label="Copy message" class="text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- AI Message 1 (Aligned Left) -->
+          <article class="flex items-start gap-gutter-md">
+            <div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0 mt-0.5">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">neurology</span>
+            </div>
+
+            <div class="flex-1 min-w-0 flex flex-col gap-gutter-md">
+              <!-- AI Meta Header -->
+              <div class="flex items-center gap-gutter-sm">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">NEXUS AI</span>
+                <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">Nexus 4.5 Reasoning</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">10:41 AM</span>
+              </div>
+
+              <!-- AI Markdown Body -->
+              <div class="flex flex-col gap-gutter-md max-w-prose">
+                <p class="font-body text-body-lg text-on-surface text-pretty" data-design-text-token="body-lg">
+                  Yes — consistent hashing with <strong class="font-semibold text-on-surface">virtual nodes (vnodes)</strong> is the right baseline. Assigning 100–200 virtual positions per physical node keeps key distribution balanced within ~5% variance and limits key movement to <code class="font-mono text-mono-md px-1.5 py-0.5 rounded-sm bg-surface-container-high text-secondary">1/N</code> when scaling.
+                </p>
+
+                <ul class="flex flex-col gap-gutter-xs list-disc pl-gutter-lg text-on-surface-variant">
+                  <li class="font-body text-body-lg text-pretty" data-design-text-token="body-lg">
+                    <strong class="text-on-surface">Smooth rebalancing:</strong> Adding a node only migrates keys from its immediate clockwise neighbors.
+                  </li>
+                  <li class="font-body text-body-lg text-pretty" data-design-text-token="body-lg">
+                    <strong class="text-on-surface">Hot-key mitigation:</strong> Pair the ring with a short-lived local L1 cache or salted key suffixes for read-heavy spikes.
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Code Block -->
+              <div class="rounded-lg bg-surface-container-lowest border border-outline-variant overflow-hidden">
+                <div class="px-gutter-md py-gutter-xs bg-surface-container border-b border-outline-variant flex items-center justify-between">
+                  <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">consistent_ring.py</span>
+                  <button type="button" class="copy-code-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-1 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">Copy code</span>
+                  </button>
+                </div>
+                <pre class="p-gutter-md overflow-x-auto font-mono text-mono-md text-on-surface leading-relaxed"><code>import bisect
+import hashlib
+
+class HashRing:
+    def __init__(self, nodes: list[str], vnodes: int = 128):
+        self.vnodes = vnodes
+        self.ring: list[int] = []
+        self.node_map: dict[int, str] = {}
+        for node in nodes:
+            self.add_node(node)
+
+    def _hash(self, key: str) -&gt; int:
+        return int(hashlib.blake2b(key.encode(), digest_size=8).hexdigest(), 16)
+
+    def add_node(self, node: str) -&gt; None:
+        for i in range(self.vnodes):
+            h = self._hash(f&#34;{node}#{i}&#34;)
+            bisect.insort(self.ring, h)
+            self.node_map[h] = node
+
+    def get_node(self, key: str) -&gt; str:
+        idx = bisect.bisect_right(self.ring, self._hash(key)) % len(self.ring)
+        return self.node_map[self.ring[idx]]</code></pre>
+              </div>
+
+              <!-- Streaming / Follow-up line -->
+              <p class="font-body text-body-lg text-on-surface max-w-prose text-pretty" data-design-text-token="body-lg">
+                Want me to benchmark this ring distribution across 100K synthetic keys or add weighted vnodes for heterogeneous instances?
+                <span class="inline-block w-2 h-4 bg-primary align-middle ml-1 animate-pulse" aria-hidden="true"></span>
+              </p>
+
+              <!-- Message Actions Row -->
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" aria-label="Copy response" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1 rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Copy</span>
+                </button>
+                <button type="button" aria-label="Regenerate response" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1 rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Regenerate</span>
+                </button>
+                <button type="button" aria-label="Good response" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">thumb_up</span>
+                </button>
+                <button type="button" aria-label="Poor response" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">thumb_down</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+        </section>
+
+      </main>
+
+      <!-- BOTTOM MESSAGE COMPOSER -->
+      <footer class="sticky bottom-0 z-20 px-gutter-lg pb-gutter-lg pt-gutter-sm bg-surface/85 backdrop-blur-md">
+        <div class="max-w-3xl mx-auto relative">
+
+          <!-- ADVANCED AI TOOLS POPOVER (10 Tools) -->
+          <div id="tools-menu" role="menu" hidden class="absolute bottom-full left-0 mb-gutter-sm w-full max-w-2xl p-gutter-md rounded-xl bg-surface-container-high border border-outline-variant z-30 flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between px-gutter-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Advanced AI Tools</span>
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Select a capability for this prompt</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-xs">
+              <button type="button" role="menuitem" class="tool-option flex items-start gap-gutter-sm p-gutter-sm rounded-md text-left hover:bg-surface-container-highest transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg text-secondary mt-0.5" aria-hidden="true">travel_explore</span>
+                <div>
+                  <div class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Web Search</div>
+                  <div class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Live web results with inline citations.</div>
+                </div>
+              </button>
+
+              <button type="button" role="menuitem" class="tool-option flex items-start gap-gutter-sm p-gutter-sm rounded-md text-left hover:bg-surface-container-highest transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg text-secondary mt-0.5" aria-hidden="true">science</span>
+                <div>
+                  <div class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Deep Research</div>
+                  <div class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Multi-step synthesis across sources.</div>
+                </div>
+              </button>
+
+              <button type="button" role="menuitem" class="tool-option flex items-start gap-gutter-sm p-gutter-sm rounded-md text-left hover:bg-surface-container-highest transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg text-primary mt-0.5" aria-hidden="true">neurology</span>
+                <div>
+                  <div class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Advanced Reasoning</div>
+                  <div class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Extended step-by-step verification.</div>
+                </div>
+              </button>
+
+              <button type="button" role="menuitem" class="tool-option flex items-start gap-gutter-sm p-gutter-sm rounded-md text-left hover:bg-surface-container-highest transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg text-tertiary mt-0.5" aria-hidden="true">image</span>
+                <div>
+                  <div class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Image Generation</div>
+                  <div class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Create high-resolution visual concepts.</div>
+                </div>
+              </button>
+
+              <button type="button" role="menuitem" class="tool-option flex items-start gap-gutter-sm p-gutter-sm rounded-md text-left hover:bg-surface-container-highest transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg text-primary mt-0.5" aria-hidden="true">image_search</span>
+                <div>
+                  <div class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Image Understanding</div>
+                  <div class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Inspect diagrams, UI, and photos.</div>
+                </div>
+              </button>
+
+              <button type="button" role="menuitem" class="tool-option flex items-start gap-gutter-sm p-gutter-sm rounded-md text-left hover:bg-surface-container-highest transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg text-secondary mt-0.5" aria-hidden="true">analytics</span>
+                <div>
+                  <div class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Data Analysis</div>
+                  <div class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Query CSVs, tables, and trend charts.</div>
+                </div>
+              </button>
+
+              <button type="button" role="menuitem" class="tool-option flex items-start gap-gutter-sm p-gutter-sm rounded-md text-left hover:bg-surface-container-highest transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg text-secondary mt-0.5" aria-hidden="true">terminal</span>
+                <div>
+                  <div class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Code Execution</div>
+                  <div class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Run Python in an isolated sandbox.</div>
+                </div>
+              </button>
+
+              <button type="button" role="menuitem" class="tool-option flex items-start gap-gutter-sm p-gutter-sm rounded-md text-left hover:bg-surface-container-highest transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg text-primary mt-0.5" aria-hidden="true">description</span>
+                <div>
+                  <div class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Document Analysis</div>
+                  <div class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Summarize PDFs and extract clauses.</div>
+                </div>
+              </button>
+
+              <button type="button" role="menuitem" class="tool-option flex items-start gap-gutter-sm p-gutter-sm rounded-md text-left hover:bg-surface-container-highest transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg text-primary mt-0.5" aria-hidden="true">graphic_eq</span>
+                <div>
+                  <div class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Voice Mode</div>
+                  <div class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Full-screen real-time voice dialogue.</div>
+                </div>
+              </button>
+
+              <button type="button" role="menuitem" class="tool-option flex items-start gap-gutter-sm p-gutter-sm rounded-md text-left hover:bg-surface-container-highest transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg text-secondary mt-0.5" aria-hidden="true">smart_toy</span>
+                <div>
+                  <div class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Agent Mode</div>
+                  <div class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Autonomous multi-step task execution.</div>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- COMPOSER BOX -->
+          <div class="p-gutter-md rounded-xl bg-surface-container border border-outline-variant focus-within:border-primary transition-colors duration-state-change flex flex-col gap-gutter-sm">
+            <label for="composer-input" class="sr-only">Message NEXUS AI</label>
+            <textarea id="composer-input" rows="2" placeholder="Ask anything, explore ideas, or create something..." class="w-full resize-none bg-transparent border-0 p-0 text-on-surface placeholder:text-on-surface-variant focus:ring-0 font-body text-body-lg"></textarea>
+
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <!-- Left Composer Controls -->
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" aria-label="Attach file" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">attach_file</span>
+                </button>
+                <button type="button" aria-label="Upload image" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add_photo_alternate</span>
+                </button>
+                <button id="tools-menu-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="tools-menu" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1.5 rounded-full bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-container-highest transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">tune</span>
+                  <span id="active-tool-label" class="font-label text-label-md" data-design-text-token="label-md">Tools</span>
+                </button>
+              </div>
+
+              <!-- Right Composer Controls -->
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" aria-label="Dictate with microphone" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">mic</span>
+                </button>
+                <button type="button" aria-label="Start voice conversation" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1.5 rounded-full bg-surface-container-high text-primary border border-outline-variant hover:bg-surface-container-highest transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">graphic_eq</span>
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Voice</span>
+                </button>
+                <button id="send-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" aria-label="Send message" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_upward</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <p class="mt-gutter-xs text-center font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">
+            NEXUS AI can make mistakes. Verify critical code and architectural decisions.
+          </p>
+        </div>
+      </footer>
+
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('sidebar');
+      const collapseBtn = document.getElementById('collapse-sidebar-btn');
+      const expandBtn = document.getElementById('expand-sidebar-btn');
+
+      if (collapseBtn && expandBtn && sidebar) {
+        collapseBtn.addEventListener('click', () => {
+          sidebar.hidden = true;
+          expandBtn.hidden = false;
+        });
+        expandBtn.addEventListener('click', () => {
+          sidebar.hidden = false;
+          expandBtn.hidden = true;
+        });
+      }
+
+      const modelBtn = document.getElementById('model-selector-btn');
+      const modelMenu = document.getElementById('model-selector-menu');
+      const activeModelLabel = document.getElementById('active-model-label');
+
+      if (modelBtn && modelMenu) {
+        modelBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isOpen = !modelMenu.hidden;
+          modelMenu.hidden = isOpen;
+          modelBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+
+        document.querySelectorAll('.model-option').forEach((opt) => {
+          opt.addEventListener('click', () => {
+            const name = opt.getAttribute('data-model-name');
+            if (name && activeModelLabel) {
+              activeModelLabel.textContent = name;
+            }
+            modelMenu.hidden = true;
+            modelBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      const toolsBtn = document.getElementById('tools-menu-btn');
+      const toolsMenu = document.getElementById('tools-menu');
+      const activeToolLabel = document.getElementById('active-tool-label');
+
+      if (toolsBtn && toolsMenu) {
+        toolsBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isOpen = !toolsMenu.hidden;
+          toolsMenu.hidden = isOpen;
+          toolsBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+
+        document.querySelectorAll('.tool-option').forEach((opt) => {
+          opt.addEventListener('click', () => {
+            const titleEl = opt.querySelector('[data-design-text-token="label-lg"]');
+            if (titleEl && activeToolLabel) {
+              activeToolLabel.textContent = titleEl.textContent;
+            }
+            toolsMenu.hidden = true;
+            toolsBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      document.addEventListener('click', () => {
+        if (modelMenu && !modelMenu.hidden) {
+          modelMenu.hidden = true;
+          modelBtn.setAttribute('aria-expanded', 'false');
+        }
+        if (toolsMenu && !toolsMenu.hidden) {
+          toolsMenu.hidden = true;
+          toolsBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      const newChatBtn = document.getElementById('new-chat-btn');
+      const welcomeView = document.getElementById('welcome-view');
+      const chatThread = document.getElementById('chat-thread');
+      const composerInput = document.getElementById('composer-input');
+
+      if (newChatBtn && welcomeView && chatThread) {
+        newChatBtn.addEventListener('click', () => {
+          chatThread.hidden = true;
+          welcomeView.hidden = false;
+        });
+
+        document.querySelectorAll('.chat-nav-item').forEach((item) => {
+          item.addEventListener('click', () => {
+            welcomeView.hidden = true;
+            chatThread.hidden = false;
+          });
+        });
+
+        document.querySelectorAll('.starter-card').forEach((card) => {
+          card.addEventListener('click', () => {
+            const prompt = card.getAttribute('data-starter-prompt');
+            if (composerInput && prompt) {
+              composerInput.value = prompt;
+              composerInput.focus();
+            }
+          });
+        });
+      }
+
+      const searchInput = document.getElementById('chat-search-input');
+      if (searchInput) {
+        searchInput.addEventListener('input', () => {
+          const query = searchInput.value.trim().toLowerCase();
+          document.querySelectorAll('[data-chat-item]').forEach((item) => {
+            const text = item.textContent.toLowerCase();
+            item.hidden = query !== '' && !text.includes(query);
+          });
+        });
+      }
+    })();
+  </script>
+
+
+
+</body></html>
